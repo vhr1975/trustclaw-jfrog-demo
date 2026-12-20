@@ -1,12 +1,12 @@
-# TrustClaw - JFrog Forward Deployed AI Architect Demo
+# TrustClaw email agent
 
-> **Assignment:** Fork an open-source AI agent, add an email-summarization workflow, proxy all dependencies through JFrog Artifactory, deploy to Vercel, and document the developer experience.
->
-> **Live demo:** [trustclaw-jfrog-demo.vercel.app](https://trustclaw-jfrog-demo.vercel.app)
-> **GitHub:** [vhr1975/trustclaw-jfrog-demo](https://github.com/vhr1975/trustclaw-jfrog-demo)
-> **JFrog:** [victor-npm virtual repository](https://trialw56ywp.jfrog.io/ui/repos/tree/General/victor-npm)
-> **Composio:** [triggers dashboard](https://dashboard.composio.dev/vramirez75_workspace/vramirez75_workspace_first_project/triggers)
-> **Submitted by:** Victor Ramirez · June 2026
+An autonomous email agent with an auditable software supply chain. It reads incoming Gmail messages, summarizes each one with Claude, and replies on its own. Every npm package it depends on is pulled through a JFrog Artifactory registry.
+
+I built it in June 2026 as a JFrog forward deployed AI architect exercise, on top of Composio's open-source [TrustClaw](https://github.com/ComposioHQ/trustclaw). [What's new in this fork](#whats-new-in-this-fork) lists what I added; everything else is Composio's work.
+
+- **Live demo:** [trustclaw-jfrog-demo.vercel.app](https://trustclaw-jfrog-demo.vercel.app)
+- **What I learned:** [five developer experience problems, most with a suggested fix](#developer-experience-observations)
+- **Author:** [Victor Ramirez](https://ramirezailabs.com)
 
 ---
 
@@ -238,7 +238,7 @@ The following friction points were encountered during implementation and are wor
 
 **1. `GMAIL_REPLY_TO_THREAD` silently ignores the `subject` parameter**
 
-This is the most impactful friction point because it is a silent failure. The tool executes, returns `successful: true`, and sends an email - but the `subject` field is quietly discarded. Gmail's threading rules take over and keep the original thread subject regardless of what you pass. The only way to control the reply subject is to abandon `GMAIL_REPLY_TO_THREAD` entirely and use `GMAIL_SEND_EMAIL` to create a new standalone message. This behavior is not documented anywhere. A developer building an agent that requires a specific subject format (like this assignment) will ship broken behavior without knowing it.
+This is the most impactful friction point because it is a silent failure. The tool executes, returns `successful: true`, and sends an email - but the `subject` field is quietly discarded. Gmail's threading rules take over and keep the original thread subject regardless of what you pass. The only way to control the reply subject is to abandon `GMAIL_REPLY_TO_THREAD` entirely and use `GMAIL_SEND_EMAIL` to create a new standalone message. This behavior is not documented anywhere. A developer building an agent that requires a specific subject format (like this one) will ship broken behavior without knowing it.
 
 **Fix:** Document that `GMAIL_REPLY_TO_THREAD` cannot override the subject, and add a note in the tool description pointing to `GMAIL_SEND_EMAIL` as the alternative when subject control is required.
 
@@ -272,7 +272,9 @@ The connected account belongs to a specific user entity. Passing any other `user
 
 ---
 
-# TrustClaw
+# Upstream TrustClaw README
+
+_Everything below is Composio's original documentation, kept for reference._
 
 **Your AI that does things while you sleep. _Securely._**
 
